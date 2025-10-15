@@ -89,7 +89,7 @@ export default {
       if (this.pendingUpdates.length === 0) return alert('No changes to save.');
 
       try {
-        const response = await fetch('http://localhost:3000/api/attendance/bulk-update', {
+  const response = await fetch('http://localhost:3030/api/attendance/bulk-update', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ updates: this.pendingUpdates })
@@ -113,7 +113,7 @@ export default {
       return isNaN(d.getTime()) ? rawDate : d.toLocaleDateString('en-CA');
     },
     fetchAttendance() {
-      fetch('http://localhost:3000/api/attendance')
+  fetch('http://localhost:3030/api/attendance')
         .then((res) => res.json())
         .then((data) => {
           this.$store.commit('setAttendanceAndLeave', data);

@@ -41,7 +41,8 @@
             <button type="button"@click="showForm = false">X</button>
           </div>
 
-          <form @submit.prevent="handleFormSubmit">
+          <form @submit.prevent="handleFormSubmit" novalidate>
+            <div v-if="formError" class="mb-3 text-red-600 font-semibold">{{ formError }}</div>
             <div class="flex flex-col md:flex-row gap-4 mb-4">
               <div class="flex-1">
                 <label class="block text-gray-700 text-sm font-bold mb-2">Name:</label>
@@ -105,12 +106,15 @@
               >
                 Cancel
               </button>
-              <button
+               <button
                 type="submit"
+                @click="onSubmitButtonClick"
+                :disabled="submitting"
+                :aria-busy="submitting"
                 class="bg-green-500 hover:bg-green-100 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-200"
-              >
-                Submit
-              </button>
+               >
+                {{ submitting ? 'Submitting...' : 'Submit' }}
+               </button>
             </div>
           </form>
         </div>
@@ -125,7 +129,9 @@ import axios from 'axios'
 export default {
   data() {
     return {
-      showForm: false, // This is correctly initialized
+  showForm: false, // This is correctly initialized
+  submitting: false,
+  formError: '',
       employees: [
         // Your initial employee data
         { name: 'Sibongile Nkosi', position: 'Software Engineer', department: 'Development', email: 'sibongile.nkosi@moderntech.com', employment_history: 'Joined in 2015, promoted to Senior in 2018', salary: 70000.00 },
@@ -160,7 +166,7 @@ export default {
     },
     async fetchEmployees() {
       try {
-        const res = await axios.get('http://localhost:3000/api/employees')
+  const res = await axios.get('http://localhost:3030/api/employees')
         this.employees = res.data
         console.log("✅ Fetched employees successfully.");
       } catch (error) {
@@ -168,6 +174,15 @@ export default {
       }
     },
     async handleFormSubmit() {
+      console.log('handleFormSubmit invoked', { form: this.form });
+      // basic client-side validation
+      this.formError = '';
+      if (!this.form.name || !this.form.email || !this.form.position || !this.form.department || !this.form.salary) {
+        this.formError = 'Please complete all required fields.';
+        return;
+      }
+
+      this.submitting = true;
       try {
         const newEmployee = {
           name: this.form.name,
@@ -179,7 +194,7 @@ export default {
         }
         console.log("Attempting to add new employee:", newEmployee);
 
-        await axios.post('http://localhost:3000/api/employees', newEmployee)
+        await axios.post('http://localhost:3030/api/employees', newEmployee)
 
         this.showForm = false
         // Reset form fields
@@ -196,16 +211,24 @@ export default {
         console.log("✅ Employee added successfully and list refreshed")
       } catch (error) {
         console.error('❌ Error adding employee:', error.response ? error.response.data : error.message)
+        this.formError = error.response && error.response.data && error.response.data.message ? error.response.data.message : 'Failed to add employee.'
+      } finally {
+        this.submitting = false;
       }
     },
     async deleteEmployee(id) {
       try {
-        await axios.delete(`http://localhost:3000/api/employees/${id}`)
+  await axios.delete(`http://localhost:3030/api/employees/${id}`)
         await this.fetchEmployees()
         console.log("🗑️ Employee deleted and list refreshed")
       } catch (error) {
         console.error('❌ Error deleting employee:', error.response ? error.response.data : error.message)
       }
+    }
+    ,
+    onSubmitButtonClick(e) {
+      // this will help determine if the click event reaches Vue
+      console.log('Submit button clicked', { submitting: this.submitting, formValid: !!(this.form.name && this.form.email) });
     }
   }
 }

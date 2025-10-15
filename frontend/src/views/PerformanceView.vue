@@ -2,8 +2,9 @@
   <div class="performance-wrapper">
     <div class="performance-card shadow-sm p-4 bg-white rounded">
       <h2 class="text-center performance-title">Performance Reviews</h2>
-      &nbsp;
-      <div class="table-responsive">
+
+      <!-- Table -->
+      <div class="table-responsive" v-if="editableReviews.length">
         <table class="table table-bordered table-striped styled-table">
           <thead class="table-header">
             <tr>
@@ -17,15 +18,13 @@
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(employee, index) in editableReviews" :key="employee.employee_id">
+            <tr v-for="employee in editableReviews" :key="employee.employee_id">
               <td>{{ employee.name }}</td>
               <td>{{ employee.position }}</td>
               <td>{{ employee.department }}</td>
-
               <td><input type="checkbox" v-model="employee.excellent" /></td>
               <td><input type="checkbox" v-model="employee.satisfactory" /></td>
               <td><input type="checkbox" v-model="employee.unsatisfactory" /></td>
-
               <td>
                 <input
                   type="text"
@@ -39,50 +38,78 @@
         </table>
       </div>
 
-      <!-- ✅ Save button -->
+      <!-- Empty or loading state -->
+      <p v-if="!editableReviews.length && !loading" class="text-center mt-4 text-muted">
+        No performance review data found.
+      </p>
+      <p v-if="loading" class="text-center mt-4 text-primary">Loading data...</p>
+
       <div class="text-center mt-3">
-        <button class="btn btn-success" @click="saveReviews">Save Changes</button>
+        <button class="btn btn-success" @click="saveReviews" :disabled="loading">
+          <span v-if="!loading">Save Changes</span>
+          <span v-else>Saving...</span>
+        </button>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import axios from 'axios';
+import axios from 'axios'
 
 export default {
+  name: 'PerformanceReviews',
   data() {
     return {
-      editableReviews: []
-    };
+      editableReviews: [],
+      loading: false
+    }
   },
-  mounted() {
-    axios.post('http://localhost:3000/api/performance/seed')
-      .then(() => axios.get('http://localhost:3000/api/performance/reviews'))
-      .then(response => {
-        this.editableReviews = response.data.map(r => ({
+  async mounted() {
+    await this.fetchReviews()
+  },
+  methods: {
+    async fetchReviews() {
+      this.loading = true
+      try {
+        const res = await axios.get('http://localhost:3030/api/performance/reviews')
+
+        // handle both array or wrapped object { data: [...] }
+        const data = Array.isArray(res.data)
+          ? res.data
+          : Array.isArray(res.data.data)
+          ? res.data.data
+          : []
+
+        this.editableReviews = data.map(r => ({
           ...r,
           excellent: !!r.excellent,
           satisfactory: !!r.satisfactory,
-          unsatisfactory: !!r.unsatisfactory
-        }));
-      })
-      .catch(err => {
-        console.error('Seeding or loading failed:', err);
-      });
-  },
-  methods: {
+          unsatisfactory: !!r.unsatisfactory,
+          hr_comment: r.hr_comment || ''
+        }))
+      } catch (err) {
+        console.error('Failed to load reviews:', err)
+        alert('Could not load performance data. Check backend connection.')
+      } finally {
+        this.loading = false
+      }
+    },
+
     async saveReviews() {
       try {
-        await axios.post('http://localhost:3000/api/performance/save', this.editableReviews);
-        alert('Performance reviews saved successfully!');
+        this.loading = true
+        await axios.post('http://localhost:3030/api/performance/save', this.editableReviews)
+        alert('Performance reviews saved successfully!')
       } catch (err) {
-        console.error('Save error:', err);
-        alert('Failed to save performance reviews');
+        console.error('Save error:', err)
+        alert('Failed to save performance reviews.')
+      } finally {
+        this.loading = false
       }
     }
   }
-};
+}
 </script>
 
 <style scoped>
@@ -110,12 +137,6 @@ export default {
   max-width: 600px;
   margin: 0 auto;
 }
-@media (max-width: 768px) {
-  .performance-wrapper {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-}
 .styled-table {
   background-color: #fbf9f5;
   border-collapse: separate;
@@ -138,7 +159,7 @@ export default {
   vertical-align: middle;
   background-color: white;
 }
-input[type="checkbox"] {
+input[type='checkbox'] {
   transform: scale(1.3);
   cursor: pointer;
 }

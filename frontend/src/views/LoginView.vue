@@ -1,118 +1,187 @@
 <template>
   <div class="login-wrapper">
-    <div class="login-card text-center">
-      <img :src="logo" alt="ModernTech Logo" class="login-logo" />
-      <h2 class="login-title">Login</h2>
+    <div class="login-card">
+      <img :src="logo" alt="Company Logo" class="login-logo" />
+      <h2 class="login-title">Sign in</h2>
 
-      <form @submit.prevent="handleLogin">
+      <form @submit.prevent="handleLogin" class="login-form" novalidate>
         <div class="form-group">
-          <label>Email</label>
-          <input v-model="email" type="email" required />
+          <label for="email">Email</label>
+          <input id="email" v-model="email" type="email" required autocomplete="username" />
         </div>
+
         <div class="form-group">
-          <label>Password</label>
-          <input v-model="password" type="password" required />
+          <label for="password">Password</label>
+          <input id="password" v-model="password" type="password" required autocomplete="current-password" />
         </div>
-        <button type="submit" class="btn-login">Login</button>
+
+        <div class="actions">
+          <button type="submit" class="btn-login" :disabled="loading">
+            <span v-if="!loading">Login</span>
+            <span v-else>Signing in…</span>
+          </button>
+        </div>
+
+        <p class="helper" v-if="error" role="alert">{{ error }}</p>
+
       </form>
-
-      <p v-if="error" class="error-text">{{ error }}</p>
     </div>
   </div>
-</template>>
+</template>
 
-<script setup>
+<script>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import logo from '@/assets/moderntech-logo.png'
+import logoImg from '@/assets/logo.png' // keep existing logo path if present
 
-const email = ref('')
-const password = ref('')
-const error = ref('')
-const router = useRouter()
+export default {
+  name: 'LoginView',
+  setup() {
+    const email = ref('')
+    const password = ref('')
+    const loading = ref(false)
+    const error = ref('')
 
-function handleLogin() {
-  if (email.value === 'admin@gmail.com' && password.value === 'admin123') {
-    localStorage.setItem('isLoggedIn', 'true')
-    error.value = ''
-    router.push('/dashboard')
-  } else {
-    error.value = 'Invalid email or password.'
+    // Perform real backend login and store JWT
+    const router = useRouter()
+
+    async function handleLogin() {
+      error.value = ''
+      loading.value = true
+      try {
+        const res = await fetch('http://localhost:3030/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email.value.trim(), password: password.value })
+        });
+
+        const data = await res.json();
+        loading.value = false;
+        if (!res.ok) {
+          error.value = data.message || 'Login failed';
+          return;
+        }
+
+        // store token and redirect
+        if (data.token) localStorage.setItem('authToken', data.token);
+        // mark logged in for the router guard
+        localStorage.setItem('isLoggedIn', 'true');
+        // navigate via router to ensure route guard works correctly
+        router.push({ name: 'dashboard' });
+      } catch (err) {
+        loading.value = false;
+        error.value = 'Network error during login';
+        console.error('Login error:', err);
+      }
+    }
+
+    return {
+      email, password, loading, error, handleLogin, logo: logoImg
+    }
   }
 }
 </script>
 
 <style scoped>
 .login-wrapper {
+  min-height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  background: #225c70;
-  height: 100vh;
-  padding: 20px;
+  justify-content: center;
+  background: #f6f7fb;
+  padding: 2rem;
+  box-sizing: border-box;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
 }
 
 .login-card {
+  width: 360px;
   background: #ffffff;
+  border-radius: 12px;
   padding: 2rem;
-  border-radius: 16px;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 400px;
-}
-
-.login-title {
+  box-shadow: 0 8px 24px rgba(36, 37, 38, 0.08);
   text-align: center;
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: #1d3557;
-  margin-bottom: 1.5rem;
 }
 
-.form-group {
+.login-logo {
+  height: 56px;
+  object-fit: contain;
   margin-bottom: 1rem;
 }
 
-input[type="email"],
-input[type="password"] {
+.login-title {
+  margin: 0 0 1.25rem 0;
+  font-size: 1.25rem;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  color: #374151;
+  margin-bottom: 0.375rem;
+}
+
+.form-group input {
   width: 100%;
-  padding: 0.75rem;
+  padding: 0.65rem 0.75rem;
   border-radius: 8px;
-  border: 1px solid #ccc;
+  border: 1px solid #e5e7eb;
   font-size: 1rem;
   box-sizing: border-box;
+  transition: box-shadow .18s ease, border-color .12s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 6px 18px rgba(99,102,241,0.12);
+}
+
+.actions {
+  margin-top: 0.5rem;
 }
 
 .btn-login {
   width: 100%;
   padding: 0.75rem;
   border-radius: 999px;
-  background-color: #708090;
+  background: linear-gradient(180deg,#4f46e5,#4338ca);
   color: white;
-  font-weight: bold;
+  font-weight: 600;
   border: none;
   cursor: pointer;
-  margin-top: 1rem;
-  font-size: 1rem;
+  transform: translateZ(0);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  box-shadow: 0 6px 20px rgba(67,56,202,0.18);
 }
 
-.btn-login:hover {
-  background-color: #41464a;
+.btn-login:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(67,56,202,0.18);
 }
 
-.error-text {
-  color: #dc3545;
-  margin-top: 1rem;
+.btn-login:active:not(:disabled) {
+  transform: translateY(-1px) scale(.998);
+}
+
+.btn-login:disabled {
+  opacity: 0.7;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+.helper {
+  color: #dc2626;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
   text-align: center;
-  font-size: 0.95rem;
-}
-.login-logo {
-  display: block;
-  margin: 0 auto 1rem;
-  max-width: 270px;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  padding: 0;
 }
 </style>

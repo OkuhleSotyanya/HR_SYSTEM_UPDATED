@@ -152,7 +152,8 @@ const searchQuery = ref('');
 const toastMessage = ref('');
 const showToast = ref(false);
 const toastTimeoutRef = ref(null);
-const API_BASE_URL = 'http://localhost:3000'; // <--- IMPORTANT: Update this if your backend is elsewhere
+// Backend runs on port 3030 by default (see backend/server.js). Update if your backend differs.
+const API_BASE_URL = 'http://localhost:3030'; // <--- IMPORTANT: Update this if your backend is elsewhere
 const debouncedSearchTimeout = ref(null);
 const employees = ref([
   { employeeId: 1, name: "Sibongile Nkosi" },

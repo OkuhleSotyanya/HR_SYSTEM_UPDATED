@@ -1,99 +1,69 @@
-# ModernTech Solutions
-- - - -
-ModernTech Solutions is a fully functional HR management web application that automates HR functions like managing their employees information , attendance, payroll ,leave request as well as performance reviews.
-- - - -
-## Table of Contents
- - [Live Demo](#live-demo)
- - [Techonologies Used](#technologies-used)
- - [Setup Instructions](#setup-instructions)
- - [Key Features](#key-features)
- - [Login Credentials](#login-credentials)
- - [Contributing](#contributing)
-- - - -
-## Live Demo
-[Link to the live deployed website]()
-- - - -
-## Technologies Used
-    * Frontend: Vue 3 , Tailwind CSS, Bootstrap, Axios
-    * Backend: Node.js ,Express.js
-    * Database: MySQL
-    * Dependencies:
-    * jsonwebtoken
-    * bcryptjs
-    * express
-    * dotenv
-    * cors
-    * mysql2
-- - - -
-### Prerequisites
-Requirements for the software and other tools to build, test and push
-- Node.js
-- MySQL installed
-- VS code
-- - - -
-### Set up Instructions
-Follow these steps to get the HR backend running locally:
-1. **Clone the Repository**
-```bash
-    git clone [https://github.com/Imaado8/m2-core-project.git]
-   ```
-3. **Install dependencies**
-   Navigate to backend then install dependencies
-```bash
-    cd backend
-    npm install mysql2 bcryptjs cors express dotenv jsonwebtoken
-```
-4. **Database setup**
-  Create a  .env file , change the password to your MySQL password
-```bash
-    DB_HOST=localhost
-    DB_USER=root
-    DB_PASSWORD=your_db_password
-    DB_NAME=moderntech_db
-    JWT_SECRET=your_random_jwt_secret_key
-    PORT=3000
-```
-5. **Run the backend server**
-```bash
-    node server.js
-```
-This server will run on http://localhost:3000
-6. **Run frontend**
-On the terminal ,navigate to the frontend folder and install dependencies
-```bash
-cd frontend
+HR Management System — Frontend (Updated)
+
+This repository contains the frontend for the HR Management System, developed using Vue.js.
+It provides a clean, modern interface for authentication and HR data management.
+Recent updates include UI improvements, functional fixes, and enhanced consistency across views.
+
+ Overview
+
+This frontend allows HR administrators and users to log in, manage employee data, and interact with the HR Management backend.
+The latest revision focuses on improved usability, styling consistency, and stable local testing.
+
+ Recent Changes
+
+Rebuilt src/views/LoginView.vue as a complete Vue Single File Component.
+
+Standardized design using a unified color scheme and card-based layout.
+
+Fixed pages that were not fetching data correctly from the database.
+
+Implemented a local-only login mode for frontend testing (no backend connection required).
+
+Added this updated README with clear setup instructions and test credentials.
+
+Default Test Credentials (Local/Dev)
+
+Use these credentials for local testing (client-side validation only):
+
+Email: admin@gmail.com
+
+Password: admin123
+
+ These credentials are for development only.
+Do not use them in production environments.
+
+ Setup & Run (Frontend)
+
+Install dependencies
+
+cd HR_SYSTEM_UPDATED
 npm install
-```
-7. **Start frontend server:**
-```bash
+
+
+Start the development server
+
 npm run serve
-```
-8. It will generate links, click the local link to see the website.
-```bash
- App running at:
-  - Local:   http://localhost:8080/
-  - Network: http://192.168.3.150:8080/
-```
-- - - -
-## Key Features
-    * Login page with password
-    * Employee management -ability to manage, add, update,delete employee information
-    * Attendance Tracking
-    * Leave Requests
-    * Payroll Management with generated payslips
-    * Performance review
-- - - -
-### Login Credentials
-Enter the below email and password for access.
-```bash
-    email: admin@gmail.com
-    Password: admin123
-```
-  - - - -
-## Contributing
-This project is a collaborative effort by group 18:
-- *Zaaidah Abrahams*
-- *Imaad Peters*
-- *Okuhle Sotyanya*
-- *Zayyaan Salie*
-- - - -
+
+
+Access the app
+
+http://localhost:8080/#/login
+
+
+Login
+
+Use the test credentials above.
+
+Successful login will redirect to:
+
+http://localhost:8080/#/dashboard
+
+ Notes & Recommendations
+
+The project archive includes a node_modules folder — remove it before committing to version control.
+
+Replace the temporary client-side login with a secure backend authentication flow using API calls and token-based sessions.
+
+Never store real passwords or API keys directly in the repository. Use environment variables or a secrets manager.
+
+Maintain consistent design across all views using shared Vue components and SCSS variables.

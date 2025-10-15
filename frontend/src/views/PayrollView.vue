@@ -149,7 +149,8 @@ export default {
   methods: {
     async fetchPayroll() {
       try {
-        const response = await fetch("http://localhost:3000/api/payroll");
+        // Backend runs on port 3030 by default (see backend/server.js)
+        const response = await fetch("http://localhost:3030/api/payroll");
         const data = await response.json();
         this.employees = data;
       } catch (err) {
@@ -157,7 +158,7 @@ export default {
       }
     },
     formatKey(key) {
-      return key.replace(/([A-Z])/g, " $1").replace(/^./, s => s.toUpperCase());
+      return key.replace(/([A-Z])/g, " R1").replace(/^./, s => s.toUpperCase());
     },
     viewPayslip(emp) {
       this.selectedEmployee = emp;

@@ -1,7 +1,5 @@
-
 CREATE DATABASE IF NOT EXISTS `moderntech_db` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE=utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 USE `moderntech_db`;
-
 -- MySQL dump 10.13  Distrib 8.0.42, for Win64 (x86_64)
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -13,7 +11,6 @@ USE `moderntech_db`;
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
-
 --
 -- Table structure for table `employees_information`
 --
@@ -28,10 +25,9 @@ CREATE TABLE `employees_information` (
   `email` varchar(100) NOT NULL,
   PRIMARY KEY (`employee_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
 LOCK TABLES `employees_information` WRITE;
 /*!40000 ALTER TABLE `employees_information` DISABLE KEYS */;
-INSERT INTO `employees_information` VALUES 
+INSERT INTO `employees_information` VALUES
 (1,'Sibongile Nkosi','Software Engineer','Development',70000.00,'Joined 2015, Senior 2018','sibongile.nkosi@moderntech.com'),
 (2,'Lungile Moyo','HR Manager','HR',80000.00,'Joined 2013, Manager 2017','lungile.moyo@moderntech.com'),
 (3,'Thabo Molefe','Quality Analyst','QA',55000.00,'Joined in 2018','thabo.molefe@moderntech.com'),
@@ -44,7 +40,6 @@ INSERT INTO `employees_information` VALUES
 (10,'Fatima Patel','Customer Support Lead','Support',58000.00,'Joined in 2016','fatima.patel@moderntech.com');
 /*!40000 ALTER TABLE `employees_information` ENABLE KEYS */;
 UNLOCK TABLES;
-
 --
 -- Table structure for table `attendance`
 --
@@ -59,8 +54,6 @@ CREATE TABLE `attendance` (
   KEY `employee_id` (`employee_id`),
   CONSTRAINT `attendance_ibfk_1` FOREIGN KEY (`employee_id`) REFERENCES `employees_information` (`employee_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-
 LOCK TABLES `attendance` WRITE;
 /*!40000 ALTER TABLE `attendance` DISABLE KEYS */;
 INSERT INTO `attendance` (`employee_id`, `name`, `attendance_tracking`, `status`) VALUES
@@ -69,55 +62,46 @@ INSERT INTO `attendance` (`employee_id`, `name`, `attendance_tracking`, `status`
 (1, 'Sibongile Nkosi', '2025-07-27', 'present'),
 (1, 'Sibongile Nkosi', '2025-07-28', 'present'),
 (1, 'Sibongile Nkosi', '2025-07-29', 'present'),
-
 (2, 'Lungile Moyo', '2025-07-25', 'present'),
 (2, 'Lungile Moyo', '2025-07-26', 'present'),
 (2, 'Lungile Moyo', '2025-07-27', 'absent'),
 (2, 'Lungile Moyo', '2025-07-28', 'present'),
 (2, 'Lungile Moyo', '2025-07-29', 'present'),
-
 (3, 'Thabo Molefe', '2025-07-25', 'present'),
 (3, 'Thabo Molefe', '2025-07-26', 'present'),
 (3, 'Thabo Molefe', '2025-07-27', 'present'),
 (3, 'Thabo Molefe', '2025-07-28', 'absent'),
 (3, 'Thabo Molefe', '2025-07-29', 'present'),
-
 (4, 'Keshav Naidoo', '2025-07-25', 'absent'),
 (4, 'Keshav Naidoo', '2025-07-26', 'present'),
 (4, 'Keshav Naidoo', '2025-07-27', 'present'),
 (4, 'Keshav Naidoo', '2025-07-28', 'present'),
 (4, 'Keshav Naidoo', '2025-07-29', 'present'),
-
 (5, 'Zanele Khumalo', '2025-07-25', 'present'),
 (5, 'Zanele Khumalo', '2025-07-26', 'present'),
 (5, 'Zanele Khumalo', '2025-07-27', 'absent'),
 (5, 'Zanele Khumalo', '2025-07-28', 'present'),
 (5, 'Zanele Khumalo', '2025-07-29', 'present'),
-
 (6, 'Sipho Zulu', '2025-07-25', 'present'),
 (6, 'Sipho Zulu', '2025-07-26', 'present'),
 (6, 'Sipho Zulu', '2025-07-27', 'absent'),
 (6, 'Sipho Zulu', '2025-07-28', 'present'),
 (6, 'Sipho Zulu', '2025-07-29', 'present'),
-
 (7, 'Naledi Moeketsi', '2025-07-25', 'present'),
 (7, 'Naledi Moeketsi', '2025-07-26', 'present'),
 (7, 'Naledi Moeketsi', '2025-07-27', 'present'),
 (7, 'Naledi Moeketsi', '2025-07-28', 'absent'),
 (7, 'Naledi Moeketsi', '2025-07-29', 'present'),
-
 (8, 'Farai Gumbo', '2025-07-25', 'present'),
 (8, 'Farai Gumbo', '2025-07-26', 'absent'),
 (8, 'Farai Gumbo', '2025-07-27', 'present'),
 (8, 'Farai Gumbo', '2025-07-28', 'present'),
 (8, 'Farai Gumbo', '2025-07-29', 'present'),
-
 (9, 'Karabo Dlamini', '2025-07-25', 'present'),
 (9, 'Karabo Dlamini', '2025-07-26', 'present'),
 (9, 'Karabo Dlamini', '2025-07-27', 'present'),
 (9, 'Karabo Dlamini', '2025-07-28', 'absent'),
 (9, 'Karabo Dlamini', '2025-07-29', 'present'),
-
 (10, 'Fatima Patel', '2025-07-25', 'present'),
 (10, 'Fatima Patel', '2025-07-26', 'present'),
 (10, 'Fatima Patel', '2025-07-27', 'absent'),
@@ -125,8 +109,6 @@ INSERT INTO `attendance` (`employee_id`, `name`, `attendance_tracking`, `status`
 (10, 'Fatima Patel', '2025-07-29', 'present');
 /*!40000 ALTER TABLE `attendance` ENABLE KEYS */;
 UNLOCK TABLES;
-
-
 --
 -- Table structure for table `employee_salaries`
 --
@@ -140,10 +122,9 @@ CREATE TABLE `employee_salaries` (
   PRIMARY KEY (`employeeId`),
   CONSTRAINT `employee_salaries_ibfk_1` FOREIGN KEY (`employeeId`) REFERENCES `employees_information` (`employee_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
 LOCK TABLES `employee_salaries` WRITE;
 /*!40000 ALTER TABLE `employee_salaries` DISABLE KEYS */;
-INSERT INTO `employee_salaries` VALUES 
+INSERT INTO `employee_salaries` VALUES
 (1,'Sibongile Nkosi',160,8,69500),
 (2,'Lungile Moyo',150,10,79000),
 (3,'Thabo Molefe',168,2,64800),
@@ -154,7 +135,6 @@ INSERT INTO `employee_salaries` VALUES
 (8,'Farai Gumbo',177,9,78900);
 /*!40000 ALTER TABLE `employee_salaries` ENABLE KEYS */;
 UNLOCK TABLES;
-
 --
 -- Table structure for table `leave_requests`
 --
@@ -169,10 +149,9 @@ CREATE TABLE `leave_requests` (
   KEY `employeeId` (`employeeId`),
   CONSTRAINT `leave_requests_ibfk_1` FOREIGN KEY (`employeeId`) REFERENCES `employees_information` (`employee_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
 LOCK TABLES `leave_requests` WRITE;
 /*!40000 ALTER TABLE `leave_requests` DISABLE KEYS */;
-INSERT INTO `leave_requests` VALUES 
+INSERT INTO `leave_requests` VALUES
 (1,1,'2025-07-22','Sick Leave','Approved'),
 (2,1,'2024-12-01','Personal','Pending'),
 (3,2,'2025-07-15','Family Responsibility','Denied'),
@@ -186,9 +165,33 @@ INSERT INTO `leave_requests` VALUES
 (11,8,'2024-12-02','Medical Appointment','Approved'),
 (12,9,'2025-07-19','Childcare','Denied'),
 (13,10,'2024-12-03','Vacation','Pending');
+
+CREATE TABLE IF NOT EXISTS performance_reviews (
+  employee_id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  position VARCHAR(100) NOT NULL,
+  department VARCHAR(100) NOT NULL,
+  excellent BOOLEAN DEFAULT FALSE,
+  satisfactory BOOLEAN DEFAULT FALSE,
+  unsatisfactory BOOLEAN DEFAULT FALSE,
+  hr_comment TEXT
+);
+INSERT INTO performance_reviews (name, position, department, excellent, satisfactory, unsatisfactory, hr_comment)
+VALUES
+('Lungile Moyo', 'HR Manager', 'Human Resources', TRUE, FALSE, FALSE, 'Excellent team player'),
+('Sibongile Nkosi', 'Software Engineer', 'IT', FALSE, TRUE, FALSE, 'Good problem-solving skills'),
+('Karabo Dlamini', 'Accountant', 'Finance', FALSE, FALSE, TRUE, 'Needs improvement in reporting deadlines');
+INSERT INTO performance_reviews (name, position, department, excellent, satisfactory, unsatisfactory, hr_comment)
+VALUES
+('Thabo Molefe', 'Quality Analyst', 'QA', TRUE, FALSE, FALSE, 'Outstanding attention to detail and testing accuracy.'),
+('Keshav Naidoo', 'Sales Representative', 'Sales', FALSE, TRUE, FALSE, 'Good sales performance, can improve customer retention.'),
+('Zanele Khumalo', 'Marketing Specialist', 'Marketing', TRUE, FALSE, FALSE, 'Creative thinker with excellent campaign execution.'),
+('Sipho Zulu', 'UI/UX Designer', 'Design', TRUE, FALSE, FALSE, 'Delivers intuitive and user-friendly designs.'),
+('Naledi Moeketsi', 'DevOps Engineer', 'IT', FALSE, TRUE, FALSE, 'Reliable system management, needs to document processes better.'),
+('Farai Gumbo', 'Content Strategist', 'Marketing', TRUE, FALSE, FALSE, 'Consistently produces engaging and high-quality content.'),
+('Fatima Patel', 'Customer Support Lead', 'Support', FALSE, TRUE, FALSE, 'Handles clients professionally; can improve escalation turnaround.');
 /*!40000 ALTER TABLE `leave_requests` ENABLE KEYS */;
 UNLOCK TABLES;
-
 --
 -- Table structure for table `login`
 --
@@ -199,11 +202,18 @@ CREATE TABLE `login` (
   `password` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
 LOCK TABLES `login` WRITE;
 /*!40000 ALTER TABLE `login` DISABLE KEYS */;
 INSERT INTO `login` VALUES (1,'admin@gmail.com','admin123');
 /*!40000 ALTER TABLE `login` ENABLE KEYS */;
 UNLOCK TABLES;
-
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+
+
+
+
+
+
+
+
